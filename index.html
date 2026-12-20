@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS044 - Nhóm 1 | Phần cứng máy tính cơ bản</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="badge">CS044 • K13 • Nhóm 1 • Draft v1 - Chờ đối chiếu tài liệu học phần CS044</p>
+      <h1>Phần cứng máy tính cơ bản</h1>
+      <p class="subtitle">Trang thông tin tĩnh — ຮາດແວຄອມພິວເຕີພື້ນຖານ (Tiếng Việt chính, kèm ghi chú tiếng Lào)</p>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#overview">Tổng quan</a>
+        <a href="#components">5 bộ phận chính</a>
+        <a href="#glossary">Bảng thuật ngữ</a>
+        <a href="#tools">Liên kết nhóm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="card">
+      <h2>Khái niệm & Ví dụ bếp ăn</h2>
+      <p>
+        Phần cứng là các bộ phận vật lý cấu thành máy tính; phần mềm là chương trình điều khiển chúng.
+        Ví dụ như <em>bếp ăn</em>: <strong>CPU</strong> là đầu bếp, <strong>RAM</strong> là mặt bàn sơ chế,
+        <strong>HDD/SSD</strong> là tủ lưu trữ, <strong>Bo mạch chủ</strong> là không gian kết nối toàn bộ.
+      </p>
+      <p class="lao-note">
+        <em>Ghi chú Lào:</em> ຮາດແວແມ່ນພາກສ່ວນກາຍະພາບ; ປຽບທຽບກັບເຮືອນຄົວ: CPU ຄືພໍ່ຄົວ, RAM ຄືໂຕະກຽມອາຫານ,
+        HDD/SSD ຄືບ່ອນເກັບ, ເມນບອດຄືໂຄງເຊື່ອມຕໍ່.
+      </p>
+    </section>
+
+    <section id="components" class="card">
+      <h2>5 bộ phận chính</h2>
+      <div class="grid">
+        <article class="item">
+          <h3>1. CPU (Bộ xử lý trung tâm)</h3>
+          <p>Thực thi lệnh, điều phối nhịp xử lý; tham số chính gồm số nhân, luồng, xung nhịp (GHz) và cache. <em>(ໜ່ວຍປະມວນຜົນກາງ)</em></p>
+        </article>
+        <article class="item">
+          <h3>2. RAM (Bộ nhớ truy cập ngẫu nhiên)</h3>
+          <p>Bộ nhớ khả biến (volatile), phục vụ dữ liệu đang mở; DDR4 và DDR5 không dùng lẫn cho nhau (chờ đối chiếu tài liệu). <em>(ໜ່ວຍຄວາມຈຳຊົ່ວຄາວ)</em></p>
+        </article>
+        <article class="item">
+          <h3>3. Ổ lưu trữ (HDD / SSD)</h3>
+          <p>Lưu trữ lâu dài; tốc độ thực tế HDD khoảng 50–190 MB/s, SSD nhanh hơn nhiều. <em>(ບ່ອນເກັບຂໍ້ມູນ: ຮາດດິສ / ໄດຣຟ໌ SSD)</em></p>
+        </article>
+        <article class="item">
+          <h3>4. Thiết bị vào/ra (I/O)</h3>
+          <p>Nhận và xuất dữ liệu: bàn phím, chuột, màn hình, máy in. <em>(ອຸປະກອນນຳເຂົ້າ/ສົ່ງອອກ)</em></p>
+        </article>
+        <article class="item">
+          <h3>5. Bo mạch chủ (Mainboard)</h3>
+          <p>Bảng mạch kết nối CPU, RAM, ổ lưu trữ và các thiết bị ngoại vi. <em>(ເມນບອດ)</em></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="glossary" class="card">
+      <h2>Bảng thuật ngữ (Việt – Lào – Anh)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiếng Việt</th>
+              <th>Tiếng Lào</th>
+              <th>English</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bộ xử lý trung tâm</td><td>ໜ່ວຍປະມວນຜົນກາງ</td><td>CPU</td></tr>
+            <tr><td>Bộ nhớ truy cập ngẫu nhiên</td><td>ໜ່ວຍຄວາມຈຳຊົ່ວຄາວ</td><td>RAM</td></tr>
+            <tr><td>Ổ cứng thể rắn</td><td>ໄດຣຟ໌ SSD</td><td>SSD</td></tr>
+            <tr><td>Ổ cứng cơ học</td><td>ຮາດດິສ / ຈານແມ່ເຫຼັກ</td><td>HDD</td></tr>
+            <tr><td>Bo mạch chủ</td><td>ເມນບອດ</td><td>Motherboard</td></tr>
+            <tr><td>Thiết bị vào/ra</td><td>ອຸປະກອນນຳເຂົ້າ/ສົ່ງອອກ</td><td>I/O Devices</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools" class="card">
+      <h2>Liên kết công cụ của nhóm</h2>
+      <ul>
+        <li>
+          <strong>Trello:</strong>
+          <a href="https://trello.com/invite/b/6b210aa981510aecf9518e13/ATTIca75e5652d602143f7ac693399a0665dF3F4A06E/nhom-1-nhập-mon-❤️🤖" target="_blank" rel="noopener">
+            Bảng Trello Nhóm 1
+          </a>
+        </li>
+        <li><strong>Notion Wiki:</strong> <em>[Cập nhật link công khai]</em></li>
+        <li><strong>GitHub Repo:</strong> <code>tonnamxMD/cs044-nhom1-hardware</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Nhóm 1 • CS044 • Trạng thái: Draft v1 - Chờ đối chiếu tài liệu học phần CS044</p>
+    </div>
+  </footer>
+</body>
+</html>
