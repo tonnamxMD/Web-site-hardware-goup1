@@ -1,139 +1,30 @@
-:root {
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --text: #182230;
-  --muted: #526071;
-  --accent: #1d4ed8;
-  --border: #d9e1ec;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Noto Sans Lao", "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
-
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-.site-header {
-  background: linear-gradient(135deg, #0f172a, #1e3a8a);
-  color: #fff;
-  padding: 36px 0;
-}
-
-.badge {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.16);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  margin: 0 0 10px;
-}
-
-h1 {
-  margin: 0 0 6px;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-}
-
-.subtitle {
-  margin: 0 0 18px;
-  color: #dbeafe;
-}
-
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.nav-links a {
-  color: #fff;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.92rem;
-}
-
-.nav-links a:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-main {
-  padding: 24px 0 40px;
-  display: grid;
-  gap: 18px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.card h2 {
-  margin-top: 0;
-  font-size: 1.25rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.item {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px;
-  background: #fbfcfe;
-}
-
-.item h3 {
-  margin: 0 0 6px;
-  font-size: 1rem;
-  color: var(--accent);
-}
-
-.item p {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-th {
-  background: #f1f5f9;
-}
-
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 18px 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  text-align: center;
-}
+:root{--ink:#10212b;--mask:#0f4c45;--gold:#c8962f;--bg:#eef2f1;--line:#c5d1ce}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 'Be Vietnam Pro','Noto Sans Lao',sans-serif}
+html[lang=lo] body{font-family:'Noto Sans Lao','Be Vietnam Pro',sans-serif}
+.top{background:var(--mask);color:#fff}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;padding:.6rem 1.2rem;background:var(--mask);border-bottom:2px solid var(--gold)}
+.bar a{color:#e4efec;text-decoration:none}.bar a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lang{margin-left:auto;display:flex}
+.lang button{font:inherit;font-weight:600;padding:.2rem .7rem;border:1px solid var(--gold);background:none;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.hero{max-width:60rem;margin:0 auto;padding:2.5rem 1.2rem 3rem}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;font-weight:800;margin:0 0 .5rem;max-width:22ch}
+.hero p{margin:0 0 2rem;color:#bcd3ce}
+svg{width:100%;max-width:520px;height:auto}
+.trace path{stroke:var(--gold);stroke-width:3;fill:none}
+.box rect{fill:#0b3a35;stroke:var(--gold);stroke-width:2}
+.lbl text{fill:#fff;font:600 16px 'Be Vietnam Pro','Noto Sans Lao',sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.2rem}
+section{padding:2rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.5rem;margin:0 0 .6rem;padding-left:.8rem;border-left:5px solid var(--gold)}
+h3{margin:1.5rem 0 .3rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{text-align:left;padding:.55rem .8rem;border:1px solid var(--line);vertical-align:top}
+th{background:var(--mask);color:#fff}
+dt{font-weight:700;margin-top:1rem}dd{margin:0}
+footer{text-align:center;padding:2rem 1rem;color:#4b6460}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

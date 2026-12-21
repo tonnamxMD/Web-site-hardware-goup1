@@ -1,108 +1,89 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS044 - Nhóm 1 | Phần cứng máy tính cơ bản</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tìm hiểu về hệ thống phần cứng máy tính · Nhập môn tin học">
+<title>Phần cứng máy tính · Computer hardware · ຮາດແວຄອມພິວເຕີ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <p class="badge">CS044 • K13 • Nhóm 1 • Draft v1 - Chờ đối chiếu tài liệu học phần CS044</p>
-      <h1>Phần cứng máy tính cơ bản</h1>
-      <p class="subtitle">Trang thông tin tĩnh — ຮາດແວຄອມພິວເຕີພື້ນຖານ (Tiếng Việt chính, kèm ghi chú tiếng Lào)</p>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#overview">Tổng quan</a>
-        <a href="#components">5 bộ phận chính</a>
-        <a href="#glossary">Bảng thuật ngữ</a>
-        <a href="#tools">Liên kết nhóm</a>
-      </nav>
+<header class="top">
+  <nav class="bar" aria-label="Menu">
+    <a href="#overview" data-i18n="n1"></a>
+    <a href="#cpu" data-i18n="n2"></a>
+    <a href="#memory" data-i18n="n3"></a>
+    <a href="#storage" data-i18n="n4"></a>
+    <a href="#parts" data-i18n="n5"></a>
+    <a href="#team" data-i18n="n6"></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="vi">VI</button><button data-lang="en">EN</button><button data-lang="lo">LO</button>
     </div>
-  </header>
+  </nav>
+  <div class="hero">
+    <h1 data-i18n="title"></h1>
+    <p data-i18n="sub"></p>
+    <svg viewBox="0 0 520 220" role="img" aria-label="Von Neumann">
+      <g class="trace"><path d="M110 70H190M330 70H410M260 100V150"/></g>
+      <g class="box">
+        <rect x="10" y="40" width="100" height="60"/><rect x="190" y="40" width="140" height="60"/>
+        <rect x="410" y="40" width="100" height="60"/><rect x="190" y="150" width="140" height="60"/>
+      </g>
+      <g class="lbl" text-anchor="middle">
+        <text x="60" y="76" data-i18n="dIn"></text><text x="260" y="76">CPU</text>
+        <text x="460" y="76" data-i18n="dOut"></text><text x="260" y="186" data-i18n="dMem"></text>
+      </g>
+    </svg>
+  </div>
+</header>
 
-  <main class="container">
-    <section id="overview" class="card">
-      <h2>Khái niệm & Ví dụ bếp ăn</h2>
-      <p>
-        Phần cứng là các bộ phận vật lý cấu thành máy tính; phần mềm là chương trình điều khiển chúng.
-        Ví dụ như <em>bếp ăn</em>: <strong>CPU</strong> là đầu bếp, <strong>RAM</strong> là mặt bàn sơ chế,
-        <strong>HDD/SSD</strong> là tủ lưu trữ, <strong>Bo mạch chủ</strong> là không gian kết nối toàn bộ.
-      </p>
-      <p class="lao-note">
-        <em>Ghi chú Lào:</em> ຮາດແວແມ່ນພາກສ່ວນກາຍະພາບ; ປຽບທຽບກັບເຮືອນຄົວ: CPU ຄືພໍ່ຄົວ, RAM ຄືໂຕະກຽມອາຫານ,
-        HDD/SSD ຄືບ່ອນເກັບ, ເມນບອດຄືໂຄງເຊື່ອມຕໍ່.
-      </p>
-    </section>
+<main>
+  <section id="overview"><h2 data-i18n="s1h"></h2><p data-i18n="s1p"></p></section>
+  <section id="cpu"><h2 data-i18n="s2h"></h2><p data-i18n="s2p"></p></section>
 
-    <section id="components" class="card">
-      <h2>5 bộ phận chính</h2>
-      <div class="grid">
-        <article class="item">
-          <h3>1. CPU (Bộ xử lý trung tâm)</h3>
-          <p>Thực thi lệnh, điều phối nhịp xử lý; tham số chính gồm số nhân, luồng, xung nhịp (GHz) và cache. <em>(ໜ່ວຍປະມວນຜົນກາງ)</em></p>
-        </article>
-        <article class="item">
-          <h3>2. RAM (Bộ nhớ truy cập ngẫu nhiên)</h3>
-          <p>Bộ nhớ khả biến (volatile), phục vụ dữ liệu đang mở; DDR4 và DDR5 không dùng lẫn cho nhau (chờ đối chiếu tài liệu). <em>(ໜ່ວຍຄວາມຈຳຊົ່ວຄາວ)</em></p>
-        </article>
-        <article class="item">
-          <h3>3. Ổ lưu trữ (HDD / SSD)</h3>
-          <p>Lưu trữ lâu dài; tốc độ thực tế HDD khoảng 50–190 MB/s, SSD nhanh hơn nhiều. <em>(ບ່ອນເກັບຂໍ້ມູນ: ຮາດດິສ / ໄດຣຟ໌ SSD)</em></p>
-        </article>
-        <article class="item">
-          <h3>4. Thiết bị vào/ra (I/O)</h3>
-          <p>Nhận và xuất dữ liệu: bàn phím, chuột, màn hình, máy in. <em>(ອຸປະກອນນຳເຂົ້າ/ສົ່ງອອກ)</em></p>
-        </article>
-        <article class="item">
-          <h3>5. Bo mạch chủ (Mainboard)</h3>
-          <p>Bảng mạch kết nối CPU, RAM, ổ lưu trữ và các thiết bị ngoại vi. <em>(ເມນບອດ)</em></p>
-        </article>
-      </div>
-    </section>
+  <section id="memory"><h2 data-i18n="s3h"></h2><p data-i18n="s3p"></p>
+    <div class="wrap"><table>
+      <thead><tr><th data-i18n="unit"></th><th data-i18n="eq"></th></tr></thead>
+      <tbody><tr><td>1 Byte</td><td>8 bit</td></tr><tr><td>1 KB</td><td>1024 Byte</td></tr>
+      <tr><td>1 MB</td><td>1024 KB</td></tr><tr><td>1 GB</td><td>1024 MB</td></tr><tr><td>1 TB</td><td>1024 GB</td></tr></tbody>
+    </table></div>
+  </section>
 
-    <section id="glossary" class="card">
-      <h2>Bảng thuật ngữ (Việt – Lào – Anh)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tiếng Việt</th>
-              <th>Tiếng Lào</th>
-              <th>English</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Bộ xử lý trung tâm</td><td>ໜ່ວຍປະມວນຜົນກາງ</td><td>CPU</td></tr>
-            <tr><td>Bộ nhớ truy cập ngẫu nhiên</td><td>ໜ່ວຍຄວາມຈຳຊົ່ວຄາວ</td><td>RAM</td></tr>
-            <tr><td>Ổ cứng thể rắn</td><td>ໄດຣຟ໌ SSD</td><td>SSD</td></tr>
-            <tr><td>Ổ cứng cơ học</td><td>ຮາດດິສ / ຈານແມ່ເຫຼັກ</td><td>HDD</td></tr>
-            <tr><td>Bo mạch chủ</td><td>ເມນບອດ</td><td>Motherboard</td></tr>
-            <tr><td>Thiết bị vào/ra</td><td>ອຸປະກອນນຳເຂົ້າ/ສົ່ງອອກ</td><td>I/O Devices</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+  <section id="storage"><h2 data-i18n="s4h"></h2><p data-i18n="s4p"></p>
+    <div class="wrap"><table>
+      <thead><tr><th data-i18n="crit"></th><th>HDD</th><th>SSD</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="c1"></td><td data-i18n="h1"></td><td data-i18n="d1"></td></tr>
+        <tr><td data-i18n="c2"></td><td data-i18n="h2"></td><td data-i18n="d2"></td></tr>
+        <tr><td data-i18n="c3"></td><td data-i18n="h3"></td><td data-i18n="d3"></td></tr>
+        <tr><td data-i18n="c4"></td><td data-i18n="h4"></td><td data-i18n="d4"></td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
-    <section id="tools" class="card">
-      <h2>Liên kết công cụ của nhóm</h2>
-      <ul>
-        <li>
-          <strong>Trello:</strong>
-          <a href="https://trello.com/invite/b/6b210aa981510aecf9518e13/ATTIca75e5652d602143f7ac693399a0665dF3F4A06E/nhom-1-nhập-mon-❤️🤖" target="_blank" rel="noopener">
-            Bảng Trello Nhóm 1
-          </a>
-        </li>
-        <li><strong>Notion Wiki:</strong> <em>[Cập nhật link công khai]</em></li>
-        <li><strong>GitHub Repo:</strong> <code>tonnamxMD/cs044-nhom1-hardware</code></li>
-      </ul>
-    </section>
-  </main>
+  <section id="parts"><h2 data-i18n="s5h"></h2>
+    <dl>
+      <dt data-i18n="mbh"></dt><dd data-i18n="mbp"></dd>
+      <dt data-i18n="gph"></dt><dd data-i18n="gpp"></dd>
+      <dt data-i18n="puh"></dt><dd data-i18n="pup"></dd>
+      <dt data-i18n="ioh"></dt><dd data-i18n="iop"></dd>
+    </dl>
+  </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Nhóm 1 • CS044 • Trạng thái: Draft v1 - Chờ đối chiếu tài liệu học phần CS044</p>
-    </div>
-  </footer>
+  <section id="team"><h2 data-i18n="s6h"></h2>
+    <dl>
+      <dt data-i18n="t1"></dt><dd>[ … ]</dd>
+      <dt data-i18n="t2"></dt><dd>[ Họ tên – MSSV ]</dd>
+      <dt data-i18n="t3"></dt><dd>[ … ]</dd>
+      <dt data-i18n="t4"></dt><dd>[ … ]</dd>
+    </dl>
+    <h3 data-i18n="refh"></h3><p data-i18n="refp"></p>
+  </section>
+</main>
+<footer data-i18n="foot"></footer>
+<script src="script.js"></script>
 </body>
 </html>
