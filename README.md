@@ -16,8 +16,8 @@ Trạng thái: **Draft v1 - Chờ đối chiếu tài liệu học phần CS044*
 - **Phalee Chilavanh**: Trình bày / dàn ý slide 5 phần & lời nói.
 
 ## Liên kết công cụ (Một nguồn sự thật)
-- **GitHub Pages (Web tĩnh)**: *[Cập nhật link công khai sau khi bật Pages]*
-- **Notion Wiki (Tài liệu, quy ước, biên bản, nhật ký AI)**: *[Cập nhật link công khai]*
+- **GitHub Pages (Web tĩnh)**: (https://github.com/tonnamxMD/Web-site-hardware-goup1)
+- **Notion Wiki (Tài liệu, quy ước, biên bản, nhật ký AI)**: https://app.notion.com/p/M-n-nh-p-Nh-m-1-Ph-n-c-ng-c-b-n-4379498d60d98001a736fe007d77d537?source=copy_link
 - **Trello (Theo dõi tiến độ)**: https://trello.com/invite/b/6b210aa981510aecf9518e13/ATTIca75e5652d602143f7ac693399a0665dF3F4A06E/nhom-1-nhập-mon-❤️🤖
 - **Google Classroom**: Nộp bài qua 1 đại diện nhóm (kiểm tra bằng cửa sổ ẩn danh trước khi nộp).
 
