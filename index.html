@@ -117,10 +117,13 @@
 <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8" id="overview">
 <div class="mx-auto max-w-4xl text-center">
 <!-- Course Badge -->
-<div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-cyan-300 mb-6">
-<span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          Lớp CNTTK13 • Trường Đại học Nghệ An (NAU)
-        </div>
+<div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+<div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-cyan-300">
+<span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>Lớp CNTTK13</div>
+<div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-cyan-300">
+<span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>Trường Đại học Nghệ An (NAU)</div>
+</div>
+<p style="display:inline-block;margin:0 0 1rem;padding:.25rem .9rem;border:1px solid #fbbf24;border-radius:99px;color:#fde68a;background:#fbbf2422;font-size:.8rem;font-weight:700">Demo version By Phetmoungkhoun</p><br>
 <!-- Bilingual Title -->
 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
 <span class="lang-vi">Tìm hiểu về hệ thống phần cứng máy tính cơ bản</span>
@@ -494,7 +497,7 @@
 <footer class="bg-navy-950 text-slate-300 border-t border-white/10">
 <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 text-center">
 <p class="text-sm font-semibold text-white lang-vi">
-        Môn nhập Công nghệ thông tin | Trường Đại học Nghệ An (NAU) | Giảng viên hướng dẫn: Lê Thị Cẩm Mỹ
+        Môn nhập Công nghệ thông tin | Trường Đại học Nghệ An (NAU) | Giảng viên hướng dẫn: Ts. Lê Thị Cẩm Mỹ
       </p>
 <p class="mt-1.5 text-xs text-slate-400 font-lao lang-lo">
         ວິຊາພື້ນຖານໄອທີ | ມະຫາວິທະຍາໄລ ເງະອານ | Nhóm 1 – Lớp CNTTK13
@@ -1737,6 +1740,113 @@ document.querySelectorAll('header a[href="#team"]').forEach(x=>x.remove());
 <script>
 // VN-LA: ສະຫຼັບພາສາ ສອງພາສາ → ຫວຽດ → ລາວ
 document.getElementById('langPill').addEventListener('click',()=>setLang({both:'vi',vi:'lo',lo:'both'}[document.body.dataset.lang]||'both'));
+</script>
+<style>
+#detailModal>div{background:#f8fafc!important;padding:0 max(1rem,calc(50vw - 34rem)) 2rem!important;line-height:1.7}
+#closeModalBtn{display:none}
+#backBar{display:flex;justify-content:space-between;align-items:center;margin:0 calc(50% - 50vw) .75rem!important;padding:.75rem max(1rem,calc(50vw - 34rem))!important}
+#backBar .tab,.dBack{background:#fff;border:1px solid #cbd5e1}
+#dCrumb{font-size:.85rem;color:#475569;margin-bottom:1rem}
+#dHero{display:flex;gap:1.5rem;align-items:center;padding:1.5rem;border-radius:1rem;background:linear-gradient(110deg,#0f172a,#1e3a8a);margin-bottom:1.25rem}
+#dHero #modalTitle,#dHero #modalLao,#dHero #modalDesc,#dHero #modalDesc span{color:#fff!important;margin:0;padding:0}
+#dHero #modalTitle{font-size:1.6rem}
+#modalIcon{flex:none;width:4.5rem!important;height:4.5rem!important;margin:0!important;background:#ffffff1a!important;color:#60a5fa!important}
+#dBadge{display:inline-block;margin-top:.5rem;font-size:.75rem;color:#e2e8f0;border:1px solid #ffffff40;border-radius:99px;padding:0 .75rem}
+#dGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+#dGrid>div>div:first-child{margin-top:0;background:#fff}
+.dCard{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1rem;margin-bottom:1rem;font-size:.85rem}
+.dCard h4{font-weight:700;font-size:1rem;margin-bottom:.5rem}
+#dImg{width:100%;border-radius:.75rem}
+#dAdd{display:block;border:2px dashed #cbd5e1;border-radius:.75rem;padding:1rem;text-align:center;cursor:pointer;margin-top:.75rem}
+#modalTabs .tab{display:flex;align-items:center;gap:.5rem;text-align:left!important;font-size:.8rem}
+#modalTabs .tab::before{content:attr(data-i);font-size:1.1rem}
+#dFoot{justify-content:space-between!important}
+@media(max-width:800px){#dGrid{grid-template-columns:1fr}#dHero{flex-direction:column;align-items:flex-start}}
+</style>
+<script>
+(()=>{
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const panel=document.querySelector('#detailModal>div'),box=modalSpecs.parentElement,foot=document.getElementById('modalOkBtn').parentElement;
+const crumb=el('<div id="dCrumb"></div>'),hero=el('<div id="dHero"><div></div></div>'),badge=el('<span id="dBadge">CS044 • CNTTK13</span>');
+const grid=el('<div id="dGrid"><div></div><aside><div class="dCard"><h4></h4><img id="dImg" alt="" hidden><label id="dAdd"><span></span><input type="file" accept="image/png,image/jpeg" hidden></label></div><div class="dCard"><h4></h4><ul></ul></div></aside></div>');
+const back=el('<button type="button" class="tab dBack"></button>');back.onclick=()=>closeModal();
+const vnla=el('<button type="button" class="tab">VN-LA</button>');
+box.before(crumb,hero,grid);
+hero.prepend(modalIcon);hero.lastChild.append(modalTitle,modalLao,modalDesc,badge);
+grid.firstChild.append(box,modalNote,foot);
+foot.id='dFoot';foot.prepend(back);
+const [pic,info]=grid.querySelectorAll('.dCard'),img=pic.querySelector('img'),input=pic.querySelector('input');
+const ICONS=[['📄','Bài viết','ບົດຄວາມ'],['⚙️','Chức năng','ໜ້າທີ່'],['🔄','Quy trình','ຂັ້ນຕອນ'],['🗄️','Thông số','ລາຍລະອຽດ'],['🔒','Chọn','ເລືອກ'],['📖','Số liệu','ຕົວເລກ'],['🎓','Tìm hiểu','ຮຽນຮູ້']];
+let id;
+const t=(v,l)=>lang==='vi'?v:lang==='lo'?l:v+' / '+l;
+const load=()=>{let src='';try{src=localStorage.getItem('img-'+id)||''}catch(e){}img.src=src;img.hidden=!src;};
+input.onchange=()=>{const f=input.files[0];if(!f)return;const im=new Image();
+im.onload=()=>{const k=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+const src=c.toDataURL('image/jpeg',.82);img.src=src;img.hidden=false;try{localStorage.setItem('img-'+id,src)}catch(e){}URL.revokeObjectURL(im.src);};
+im.src=URL.createObjectURL(f);input.value='';};
+const prev=openModal;
+openModal=function(x){prev(x);id=x;const c=hardwareComponents.find(h=>h.id===x);
+const bar=document.getElementById('backBar');if(vnla.parentElement!==bar)bar.append(vnla);
+crumb.textContent=t('Trang chủ','ໜ້າຫຼັກ')+' › '+t('Phần cứng máy tính','ຮາດແວຄອມພິວເຕີ')+' › '+x.toUpperCase();
+back.textContent='← '+t('Quay lại','ກັບຄືນ');
+pic.querySelector('h4').textContent=t('Hình ảnh minh họa','ພາບປະກອບ');
+pic.querySelector('#dAdd span').textContent='+ '+t('Thêm hình ảnh (.png, .jpg)','ເພີ່ມຮູບພາບ');
+info.querySelector('h4').textContent=t('Thông số chính','ສະເປັກຫຼັກ');
+info.querySelector('ul').innerHTML=c.specs.map((v,i)=>`<li>• ${lang==='lo'?LO[x].s[i]:v}</li>`).join('');
+document.querySelectorAll('#modalTabs .tab').forEach(b=>{const m=ICONS.find(a=>b.textContent.includes(a[1])||b.textContent.includes(a[2]));if(m)b.dataset.i=m[0];});
+load();};
+vnla.onclick=()=>{setLang({both:'vi',vi:'lo',lo:'both'}[document.body.dataset.lang]||'both');openModal(id);};
+})();
+</script>
+<script>document.querySelectorAll('header a[href="#glossary"]').forEach(a=>a.remove());</script>
+<style>
+#kit{background:#f8fafc!important;padding:0 max(1rem,calc(50vw - 34rem)) 2rem!important;line-height:1.7}
+.kBar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.75rem 0}
+#kit .tab{border:1px solid #cbd5e1}
+.kGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.kHead{display:flex;gap:1rem;align-items:flex-start}
+.kIcon{flex:none;font-size:2.75rem;background:#e0e7ff;border-radius:1rem;padding:.75rem}
+.kChip{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:99px;padding:0 .75rem;font-size:.75rem;font-weight:700;margin:0 .35rem .35rem 0}
+.kGrid svg{max-width:100%;height:auto}
+.kImg{width:100%;border-radius:.75rem}
+.kAdd{display:block;border:2px dashed #cbd5e1;border-radius:.75rem;padding:1.5rem 1rem;text-align:center;cursor:pointer;margin-top:.75rem}
+@media(max-width:800px){.kGrid{grid-template-columns:1fr}.kHead{flex-direction:column}}
+</style>
+<script>
+(()=>{
+const d=document.getElementById('kit');
+const mk=(tag,cls,html='')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e;};
+document.querySelectorAll('#kitchen .card-title').forEach((h,i)=>{const card=h.parentElement,open=card.onclick,k=KITCHEN[i];if(!k||!open)return;
+const draw=()=>{open();
+const l=document.body.dataset.lang,t=(v,o)=>l==='vi'?v:l==='lo'?o:v+' / '+o;
+const [back,icon,label,h2,p,...rest]=[...d.children],go=rest.pop(),name=label.textContent.trim();
+const bar=mk('div','kBar'),vnla=mk('button','tab','🌐 VN-LA');vnla.type='button';
+vnla.onclick=()=>{setLang({both:'vi',vi:'lo',lo:'both'}[l]||'both');d.close();draw();};
+bar.append(back,vnla);
+const crumb=mk('div','text-sm text-slate-500 mb-3');crumb.textContent=t('Trang chủ','ໜ້າຫຼັກ')+' › '+t('Ví dụ Nhà bếp','ຕົວຢ່າງເຮືອນຄົວ')+' › '+name;
+const head=mk('div','dCard kHead'),text=mk('div','');
+icon.className='kIcon';
+text.append(mk('span','kChip',t('Khái niệm','ແນວຄິດ')+' '+name),mk('span','kChip',t('Ví dụ so sánh','ຕົວຢ່າງປຽບທຽບ')),h2,p);head.append(icon,text);
+const left=mk('div',''),right=mk('aside',''),foot=mk('div','kBar'),back2=back.cloneNode(true),close=mk('button','tab',t('Đóng','ປິດ'));
+close.type='button';close.style.cssText='background:#0f172a;color:#fff';back2.onclick=close.onclick=()=>d.close();
+foot.append(back2,go,close);
+const first=rest.find(e=>e.tagName==='DETAILS');if(first)first.open=true;
+left.append(head,...rest,foot);
+const pic=mk('div','dCard',`<h4>${t('Hình ảnh minh họa','ພາບປະກອບ')}</h4><img class="kImg" alt="" hidden><label class="kAdd">+ ${t('Thêm hoặc kéo thả hình ảnh (.png, .jpg)','ເພີ່ມ ຫຼື ລາກວາງຮູບພາບ')}<input type="file" accept="image/png,image/jpeg" hidden></label>`);
+const img=pic.querySelector('img'),input=pic.querySelector('input'),drop=pic.querySelector('label'),key='img-kit-'+k.id;
+const show=src=>{img.src=src;img.hidden=false;};
+try{const s=localStorage.getItem(key);if(s)show(s);}catch(e){}
+const use=f=>{if(!f||!/^image\/(png|jpeg)$/.test(f.type))return;const im=new Image();
+im.onload=()=>{const z=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+const s=c.toDataURL('image/jpeg',.82);show(s);try{localStorage.setItem(key,s)}catch(e){}URL.revokeObjectURL(im.src);};im.src=URL.createObjectURL(f);};
+input.onchange=()=>use(input.files[0]);
+drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();use(e.dataTransfer.files[0]);};
+right.append(pic);
+if(k.id==='cpu')right.append(mk('div','dCard',`<h4>📝 ${t('Ghi chú nhanh','ບັນທຶກໄວ້')}</h4><ul><li>• ALU = ${t('Dao, thớt, bếp (tính toán)','ມີດ, ຂຽງ, ເຕົາ (ຄິດໄລ່)')}</li><li>• CU = ${t('Người điều hành (điều khiển)','ຜູ້ສັ່ງການ (ຄວບຄຸມ)')}</li></ul>`));
+const grid=mk('div','kGrid');grid.append(left,right);
+d.replaceChildren(bar,crumb,grid);d.scrollTop=0;};
+card.onclick=draw;});
+})();
 </script>
 </body>
 </html>
